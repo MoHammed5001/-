@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zas Enterprise — Real Estate</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #1c3528;
+  --bg-deep: #152a20;
+  --card-bg: rgba(255,255,255,0.07);
+  --card-border: rgba(255,255,255,0.11);
+  --white: #ffffff;
+  --muted: rgba(255,255,255,0.52);
+  --gold: #c8a96e;
+  --search-bg: rgba(20,42,30,0.75);
+  --search-border: rgba(255,255,255,0.13);
+  --btn-bg: #3a6b50;
+  --btn-hover: #4a7d61;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  font-family: 'Manrope', sans-serif;
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 10%, rgba(35,75,50,0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 50% at 10% 80%, rgba(18,55,34,0.4) 0%, transparent 60%),
+    linear-gradient(160deg, #1c3528 0%, #172e22 50%, #112318 100%);
+}
+.bg-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity: 1;
+  pointer-events: none;
+}
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content:center;
+  padding: 0 64px;
+  height: 72px;
+  background: rgba(22,42,30,0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.logo2 {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  position: absolute;     
+  right: 402px;            /* ← أقصى اليمين */
+  top: 50%;            
+  transform: translateY(-50%); 
+  z-index: 10;            
+}
+.logo-mark {
+  width: 46px;
+  height: 46px;
+  position: relative;
+}
+
+.logo-mark svg {
+  width: 46px;
+  height: 46px;
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav-center a {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: color 0.2s;
+  position: relative;
+  padding-bottom: 2px;
+}
+.nav-center a:hover { color: var(--white); }
+.nav-center a.active {
+  color: var(--white);
+  font-weight: 500;
+}
+.nav-center a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 72px;
+  padding-bottom: 80px; 
+}
+
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 64px 80px 64px;
+  gap: 0;
+  position: relative;
+  top: 100px;
+}
+
+.hero-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+  animation: slideUp 0.8s 0.1s both;
+}
+
+.hero-sub {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.75;
+  max-width: 400px;
+  margin-bottom: 44px;
+  animation: slideUp 0.8s 0.25s both;
+}
+.hero-sub strong {
+  color: rgba(255,255,255,0.8);
+  font-weight: 500;
+}
+
+.search-box {
+  display: flex;
+  align-items: stretch;
+  background: rgba(15,35,22,0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  animation: slideUp 0.8s 0.4s both;
+  transition: border-color 0.3s;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+}
+.search-box:focus-within {
+  border-color: rgba(200,169,110,0.35);
+}
+
+.sf {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px 12px;
+  flex: 1;
+  border-right: 1px solid rgba(255,255,255,0.09);
+  cursor: pointer;
+  transition: background 0.2s;
+  min-width: 0;
+}
+.sf:hover { background: rgba(255,255,255,0.04); }
+
+.sf-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 5px;
+}
+
+.sf-val {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sf-val select,
+.sf-val input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.5);
+  width: 100%;
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+.sf-val select option { background: #1a3528; color: #fff; }
+
+.sf-val .chevron {
+  color: rgba(255,255,255,0.4);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.sf-val .pin-icon {
+  color: rgba(255,255,255,0.35);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+#b1{
+  color:black ;
+  font-size:35px;
+}
+#p2{
+  color: black;
+
+}
+.search-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 22px;
+  background: #3d6b50;
+  border: none;
+  cursor: pointer;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  transition: background 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.search-btn:hover { background: #4a7d5f; }
+.search-btn svg {
+  width: 15px; height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.5;
+}
+
+/* ─── RIGHT (building + clouds) ─── */
+.hero-right {
+  position: relative;
+  display: flex;
+  
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  animation: fadeIn 1.2s 0.2s both;
+}
+
+/* Clouds */
+.cloud {
+  position: absolute;
+  pointer-events: none;
+}
+.cloud-top-right {
+  top: 80px;
+  right: 30px;
+  animation: cloudDrift 9s ease-in-out infinite;
+}
+.cloud-top-left {
+  top: 140px;
+  right: 220px;
+  opacity: 0.55;
+  animation: cloudDrift 12s ease-in-out infinite reverse;
+}
+.promo-house-img{
+  position: relative;
+  top: 100px;
+}
+
+/* Building container */
+.building-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  top: -50px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0;
+}
+
+.building-img {
+  width: 100%;
+  max-width: 1000px;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 40px 100px rgba(0,0,0,0.6));
+}
+
+/* style for real images */
+.real-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.building-img.real-image {
+  object-fit: contain;
+  width: 100%;
+  height: auto;
+  top: 100px;
+}
+.card-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+  background: #e8ede8;
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes cloudDrift {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(14px, -10px); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ─── FOOTER LABEL ─── */
+.page-label {
+  position: fixed;
+  bottom: 18px;
+  left: 64px;
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.22);
+  letter-spacing: 0.04em;
+  z-index: 10;
+}
+
+/* ═══════════════════════════════════
+   SECTION 2 — PROMO BANNER
+═══════════════════════════════════ */
+.promo-section {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  /* بدلاً من margin-top العشوائي، نستخدم padding */
+  padding: 100px 64px;
+
+}
+
+.promo-banner {
+    position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 450px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%); /* غيرت الخلفية لتناسب الهوية */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  /* أزلنا top: 70px لأنه يسبب إزاحة غير حقيقية */
+}
+
+/* House image left side */
+.promo-house-img {
+  position: absolute;
+  left: 0; bottom: 0;
+  margin-top: -90px;
+  width: 48%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* gold diagonal line top-left */
+.promo-banner::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background:
+    linear-gradient(135deg, transparent 30%, rgba(201,169,110,0.07) 50%, transparent 70%);
+  pointer-events: none;
+}
+
+/* gold lines decoration */
+.promo-lines {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.promo-content {
+  position: relative;
+  z-index: 2;
+  margin-left: auto;
+  margin-right: 80px;
+  max-width: 380px;
+  text-align: center;
+}
+
+.promo-content h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.promo-content h2 span {
+  color: var(--gold);
+}
+
+.promo-content p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.promo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: #1a2e1e;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 13px 32px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  text-decoration: none;
+}
+.promo-btn:hover { background: #d4b47a; transform: translateY(-2px); }
+
+/* ═══════════════════════════════════
+   SECTION 3 — BEST PROPERTY
+═══════════════════════════════════ */
+.best-property {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  padding: 80px 64px;
+}
+#section-tit{
+  position: relative;
+  left: -170px;
+  top: -30px;
+}
+#welcome{
+  position: relative;
+  left: -350px;
+  top:-30px;
+   text-align: center;
+  color: #d1d1d1;
+
+}
+.section-header {
+  margin-bottom: 50px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: #1a1a1a;
+  line-height: 1.2;
+  
+}
+
+.section-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #d0d0d0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.dot.active { background: #ffffff; width: 24px; border-radius: 4px; }
+
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.property-card {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+  transition: transform 0.25s, box-shadow 0.25s;
+  cursor: pointer;
+}
+.property-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.14);
+}
+
+.card-body {
+  padding: 18px 18px 20px;
+}
+
+.card-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 4px;
+}
+
+.card-loc {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.card-price {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2d5c3e;
+  margin-bottom: 14px;
+}
+.cloudcloud{
+ 
+}
+
+.card-btn {
+  display: inline-block;
+  padding: 9px 20px;
+  border: 1.5px solid #2d5c3e;
+  border-radius: 6px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2d5c3e;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  background: transparent;
+}
+.card-btn:hover { background: #2d5c3e; color: #fff; }
+
+/* ═══════════════════════════════════
+   SECTION 4 — OUR SERVICES
+═══════════════════════════════════ */
+.services-section {
+position: relative;
+  z-index: 1;
+  background: #fff;
+  padding: 80px 0; /* مسافة موحدة */
+  overflow: hidden;}
+
+.services-inner {
+  position: relative;
+  min-height: 480px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+
+/* Left — house image */
+.services-img-col {
+  position: relative;
+  min-height: 480px;
+  overflow: hidden;
+}
+
+.services-house-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Right — title + grid */
+.services-content {
+  background: #fff;
+  padding: 64px 64px 64px 56px;
+  display: flex;
+  flex-direction: column;
+}
+
+.services-content .section-title {
+  margin-bottom: 36px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  flex: 1;
+}
+
+.service-card {
+  background: #2d5c3e;
+  border-radius: 14px;
+  padding: 24px 50px 100px;
+  color: #fff;
+  transition: background 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.service-card:hover { background: #3a7050; transform: translateY(-3px); }
+
+.service-icon {
+  width: 38px; height: 38px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.service-name {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.service-desc {
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+  position: relative;
+  top: 30px;
+}
+
+/* ─── FOOTER ─── */
+.site-footer {
+  background: #1a2e1e;
+  padding: 48px 64px 32px;
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: #fff;
+  font-weight: 500;
+}
+.footer-links { display: flex; gap: 28px; }
+.footer-links a { color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; font-size: 13px; }
+.footer-links a:hover { color: #fff; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 860px) {
+  nav { padding: 0 24px; }
+  .nav-center { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 40px 24px 60px; }
+  .hero-right { height: 300px; }
+  .hero-heading { font-size: 38px; }
+  .promo-section { padding: 0 24px; }
+  .promo-banner { height: auto; padding: 60px 24px; flex-direction: column; }
+  .promo-house-img { display: none; }
+  .promo-content { margin: 0 auto; }
+  .best-property { padding: 48px 24px; }
+  .property-grid { grid-template-columns: 1fr; }
+  .services-inner { grid-template-columns: 1fr; }
+  .services-img-col { min-height: 260px; }
+  .services-content { padding: 40px 24px; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .site-footer { padding: 32px 24px; flex-direction: column; gap: 20px; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bg-layer"></div>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <a href="#" class="logo2">
+    <div class="logo-mark">
+        <img src="img/logo.png" alt="Zas Enterprise Logo" style="width: 46px; height: 46px; object-fit: contain;">
+    </div>
+</a>
+      </div>
+    </a>
+
+    <div class="nav-center">
+      <a href="home.html" class="active">Home</a>
+      <a href="#property">Property</a>
+      <a href="#Services">Services</a>
+      <a href="Customer portal.html">Customer portal</a>
+      <a href="Billing.html">Billing</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-left">
+      <h1 class="hero-heading">Search for Your Dream<br>Home</h1>
+      <p class="hero-sub">Transform Your House Hunting into an Extraordinary Adventure<br>with <strong>Zas Enterprise company</strong></p>
+
+      <div class="search-box">
+        <div class="sf">
+          <span class="sf-label">Size</span>
+          <div class="sf-val">
+            <select>
+              <option value="">Select the size</option>
+              <option>Studio</option>
+              <option>1 Bedroom</option>
+              <option>2 Bedrooms</option>
+              <option>3+ Bedrooms</option>
+            </select>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+
+        <div class="sf">
+          <span class="sf-label">Postcode</span>
+          <div class="sf-val">
+            <input type="text" placeholder="Enter (e.g., 12345)">
+          </div>
+        </div>
+
+        <div class="sf" style="border-right:none;">
+          <span class="sf-label">Town</span>
+          <div class="sf-val">
+            <span class="pin-icon">⊙</span>
+            <input type="text" value="" placeholder="Pakistan">
+          </div>
+        </div>
+
+        <button class="search-btn">
+          Search
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  
+     <!-- استبدال الغيوم SVG بصور حقيقية -->
+        <div class="cloud cloud-top-right">
+    <img src="img/الغيوم.png" alt="Cloud" style="width: 200px; height: auto; opacity: 0.7;">
+</div>
+
+<div class="cloud cloud-top-left">
+    <img src="img/الغيوم.png" alt="Cloud" style="width: 130px; height: auto; opacity: 0.5;">
+</div>
+
+    
+
+
+      <!-- REPLACE: Real building image (Hero) -->
+      <div class="building-container">
+        <img class="building-img real-image" id="heroBuildingImg" src="img/1.png" alt="">
+      </div>
+    </div>
+  </section>
+
+  
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 2 — PROMO BANNER
+════════════════════════════════════════ -->
+<section class="promo-section">
+  <div class="promo-banner">
+    <svg class="promo-lines" viewBox="0 0 1200 320" preserveAspectRatio="none">
+      <line x1="0" y1="320" x2="400" y2="0" stroke="rgba(201,169,110,0.18)" stroke-width="1.5"/>
+      <line x1="40" y1="320" x2="440" y2="0" stroke="rgba(201,169,110,0.1)" stroke-width="1"/>
+      <line x1="1200" y1="0" x2="900" y2="320" stroke="rgba(201,169,110,0.12)" stroke-width="1"/>
+    </svg>
+
+    <!-- REPLACE: Promo house real image -->
+    <img class="promo-house-img" id="promoHouseImg" src="img/221.png" alt="Beautiful House">
+
+    <div class="promo-content">
+      <h2 id="b1">Begin Your <span>Real Estate</span><br>Adventure!</h2>
+      <p id="p2">Find your perfect home with our<br>expert guidance and listings.</p>
+      <a href="#" class="promo-btn">Sign Up</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 3 — BEST PROPERTY
+════════════════════════════════════════ -->
+<section id="property"  class="best-property">
+  <div class="section-header">
+    <h2 class="section-title">Best Property</h2>
+    <div class="section-dots">
+      <div class="dot active"></div>
+   
+    </div>
+  </div>
+
+ <a href=""></a> <div class="property-grid">
+    <!-- Card 1: replace with real image -->
+    <div class="property-card">
+      <img class="card-img" id="propertyImg1" src="https://picsum.photos/id/15/380/200" alt="Eagle City Residences">
+      <div class="card-body">
+        <div class="card-name">Eagle City Residences</div>
+        <div class="card-loc">📍 Pakistan</div>
+        <div class="card-price">$90.00</div>
+        <button class="card-btn">More Details</button>
+      </div>
+    </div>
+
+    <!-- Card 2: replace with real image -->
+    <div class="property-card">
+      <img class="card-img" id="propertyImg2" src="https://picsum.photos/id/96/380/200" alt="Contemporary Villa">
+      <div class="card-body">
+        <div class="card-name">Contemporary Villa</div>
+        <div class="card-loc">📍 Pakistan</div>
+        <div class="card-price">$120.00</div>
+        <button class="card-btn">More Details</button>
+      </div>
+    </div>
+
+    <!-- Card 3: replace with real image -->
+    <div class="property-card">
+      <img class="card-img" id="propertyImg3" src="https://picsum.photos/id/42/380/200" alt="Roman Hollywood">
+      <div class="card-body">
+        <div class="card-name">Roman Hollywood</div>
+        <div class="card-loc">📍 Pakistan</div>
+        <div class="card-price">$95.00</div>
+        <button class="card-btn">More Details</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="Services" class="services-section">
+  <div class="services-inner">
+    <div class="services-img-col">
+      <img class="services-house-img" id="servicesHouseImg" src="https://picsum.photos/id/126/560/480" alt="Modern House Services">
+    </div>
+
+    <div class="services-content">
+      <h2 class="section-title" id="section-tit">Our Services</h2>
+      <p id="welcome">Welcome to our server section, where we provide powerful and reliable server solutions tailored to meet your business needs.</p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          
+          <div class="service-name">Property Marketing</div>
+          <div class="service-desc">Professional marketing strategies to showcase your property to the right buyers.</div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-name">Property Management</div>
+          <div class="service-desc">Full-service management for landlords, handling everything from tenants to maintenance.</div>
+        </div>
+
+        <div class="service-card">
+         
+          <div class="service-name">Purchase Consultation</div>
+          <div class="service-desc">Expert guidance through every step of your home buying journey.</div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-name">Property Inspection</div>
+          <div class="service-desc">Thorough inspections ensuring your investment is sound and secure.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-brand">Zas Enterprise</div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Contact Us</a>
+  </div>
+  <div>© 2026 Zas Enterprise. All rights reserved.</div>
+</footer>
+
+<script>
+  const MY_IMAGES = {
+    heroBuilding:   "img/1.png",  
+    promoHouse:     "img/221.png",  
+    property1:      "img/12.jpg",  
+    property2:      "img/13.jpg", 
+    property3:      "img/14.jpg",   
+    servicesHouse:  "img/15.png"    
+  };
+
+  document.getElementById('heroBuildingImg').src = MY_IMAGES.heroBuilding;
+  document.getElementById('promoHouseImg').src = MY_IMAGES.promoHouse;
+  document.getElementById('propertyImg1').src = MY_IMAGES.property1;
+  document.getElementById('propertyImg2').src = MY_IMAGES.property2;
+  document.getElementById('propertyImg3').src = MY_IMAGES.property3;
+  document.getElementById('servicesHouseImg').src = MY_IMAGES.servicesHouse;
+</script>
+
+</body>
+</html>
