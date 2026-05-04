@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Luxury Real Estate | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f7fc;
+            font-family: 'Inter', sans-serif;
+            padding: 40px 48px;
+            color: #1a2e2c;
+        }
+
+        .dashboard {
+            max-width: 1440px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            padding: 36px 40px 48px 40px;
+            transition: all 0.2s;
+        }
+
+        .dashboard-row {
+            display: flex;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .main-content {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .widget-area {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            position: relative;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .profile-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .avatar-round {
+            width: 56px;
+            height: 56px;
+            background-color: #2c4b46;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 22px;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .greeting h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1e2f2d;
+            letter-spacing: -0.3px;
+        }
+        .greeting p {
+            font-size: 15px;
+            color: #5f6c6a;
+            margin-top: 4px;
+            font-weight: 400;
+        }
+        .section-header {
+            margin: 32px 0 20px 0;
+        }
+        .property-title-main {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e3a35;
+        }
+        .property-sub {
+            font-size: 15px;
+            font-weight: 500;
+            color: #3f6b63;
+            margin-top: 6px;
+            border-left: 3px solid #2c7a6e;
+            padding-left: 12px;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 8px;
+        }
+        .properties-grid {
+            grid-auto-rows: auto;
+        }
+
+        .property-card {
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #edf2f0;
+        }
+        .property-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 32px -12px rgba(0, 0, 0, 0.12);
+        }
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            background-color: #d4e2df;
+        }
+        .card-content {
+            padding: 18px 16px 20px 16px;
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e2f2d;
+            margin-bottom: 12px;
+        }
+        .property-details {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: #4d6a64;
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+        .property-details span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .property-details i {
+            width: 14px;
+            color: #2c7a6e;
+        }
+        .price-btn {
+            display: inline-block;
+            background-color: #1f4e47;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 10px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            transition: background 0.2s;
+            border: none;
+            cursor: default;
+            text-align: center;
+            width: auto;
+        }
+        .price-btn:hover {
+            background-color: #0f3a34;
+        }
+
+        .calendar-widget {
+            width: 320px;
+            background-color: #1e3a35;
+            border-radius: 48px;
+            padding: 28px 20px 32px 20px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.3);
+            border: 1.5px solid #5b9bff;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+        .calendar-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 16px;
+        }
+        .calendar-header i {
+            font-size: 28px;
+            color: #e9f5f2;
+        }
+        .calendar-header h4 {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+        .calendar-dates {
+            margin-bottom: 24px;
+        }
+        .date-item {
+            background: rgba(255,255,255,0.08);
+            border-radius: 40px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            font-weight: 500;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .date-item i {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        .timeline-events {
+            margin-top: 18px;
+        }
+        .event-row {
+            background: rgba(255,255,255,0.05);
+            border-radius: 24px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            transition: background 0.2s;
+        }
+        .event-time {
+            font-weight: 700;
+            font-size: 15px;
+            color: #b9f3ea;
+            margin-bottom: 8px;
+            letter-spacing: 0.2px;
+        }
+        .event-details {
+            font-size: 12px;
+            line-height: 1.45;
+            color: #e2eeeb;
+        }
+        .event-details div {
+            margin-top: 5px;
+        }
+        .event-property, .event-agent, .event-status {
+            display: flex;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 400;
+        }
+        .status-confirmed {
+            color: #bbf0e6;
+            font-weight: 500;
+        }
+
+        @media (max-width: 1100px) {
+            body {
+                padding: 24px 20px;
+            }
+            .dashboard {
+                padding: 28px 24px;
+            }
+            .properties-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .dashboard-row {
+                flex-direction: column;
+            }
+            .widget-area {
+                align-items: center;
+                margin-top: 20px;
+            }
+            .calendar-widget {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+        @media (max-width: 640px) {
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+            .profile-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .text-small {
+            font-size: 12px;
+        }
+        i.icon-margin {
+            margin-right: 4px;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="dashboard-row">
+        <div class="main-content">
+            <div class="profile-section">
+                <div class="profile-left">
+                    <div class="avatar-round">AI</div>
+                    <div class="greeting">
+                        <h2>Hello, Alex</h2>
+                        <p>Today is Tuesday, 27 June 2023</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <div class="property-title-main">My Properties</div>
+                <div class="property-sub">Houses You've Viewed</div>
+            </div>
+
+            <div class="properties-grid">
+                <div class="property-card">
+                    <img class="card-img" src="img/13.jpg" alt="Luxury cozy villa">
+                    <div class="card-content">
+                        <div class="card-title">Cozy Villa</div>
+                        <div class="property-details">
+                            <span><i class="fas fa-ruler-combined"></i> 2,300 sqft</span>
+                            <span><i class="fas fa-bed"></i> 3 bd</span>
+                            <span><i class="fas fa-bath"></i> 2 ba</span>
+                        </div>
+                        <div class="price-btn">$250,000</div>
+                    </div>
+                </div>
+                <div class="property-card">
+                    <img class="card-img" src="img/15.png" alt="Modern luxury apartment">
+                    <div class="card-content">
+                        <div class="card-title">Modern Apartment</div>
+                        <div class="property-details">
+                            <span><i class="fas fa-ruler-combined"></i> 1,850 sqft</span>
+                            <span><i class="fas fa-bed"></i> 2 bd</span>
+                            <span><i class="fas fa-bath"></i> 2 ba</span>
+                        </div>
+                        <div class="price-btn">$320,000</div>
+                    </div>
+                </div>
+                <div class="property-card">
+                    <img class="card-img" src="img/b94135b61c79a714ed69c031fa2b2622c44723ad.jpg" alt="Elegant townhouse">
+                    <div class="card-content">
+                        <div class="card-title">Elegant Townhouse</div>
+                        <div class="property-details">
+                            <span><i class="fas fa-ruler-combined"></i> 2,400 sqft</span>
+                            <span><i class="fas fa-bed"></i> 4 bd</span>
+                            <span><i class="fas fa-bath"></i> 3 ba</span>
+                        </div>
+                        <div class="price-btn">$475,000</div>
+                    </div>
+                </div>
+                <div class="property-card">
+                    <img class="card-img" src="img/aaea1b91d3f8c1ddbe52abd48d5f4bc59a4ee22e.jpg" alt="Lakeside luxury retreat">
+                    <div class="card-content">
+                        <div class="card-title">Lakeside Retreat</div>
+                        <div class="property-details">
+                            <span><i class="fas fa-ruler-combined"></i> 2,950 sqft</span>
+                            <span><i class="fas fa-bed"></i> 5 bd</span>
+                            <span><i class="fas fa-bath"></i> 4 ba</span>
+                        </div>
+                        <div class="price-btn">$689,000</div>
+                    </div>
+                </div>
+                <div class="property-card">
+                    <img class="card-img" src="img/259003422c8ee3020462e156c25a6fa3ff7581cb.jpg" alt="Penthouse downtown luxury">
+                    <div class="card-content">
+                        <div class="card-title">Downtown Penthouse</div>
+                        <div class="property-details">
+                            <span><i class="fas fa-ruler-combined"></i> 2,200 sqft</span>
+                            <span><i class="fas fa-bed"></i> 3 bd</span>
+                            <span><i class="fas fa-bath"></i> 2 ba</span>
+                        </div>
+                        <div class="price-btn">$925,000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="widget-area">
+            <div class="calendar-widget">
+                <div class="calendar-header">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h4>Calendar</h4>
+                </div>
+                <div class="calendar-dates">
+                    <!-- Dates will be rendered dynamically -->
+                </div>
+                <div class="timeline-events">
+                    <!-- Events will be rendered dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/**
+ * Interactive Calendar & Events Widget
+ * Provides dynamic event management, date selection, localStorage persistence,
+ * and real-time UI updates for the right-side widget.
+ */
+
+(function() {
+    // ----------------------------- Data Models -----------------------------
+    class CalendarEvent {
+        constructor(time, property, agent, status = 'Confirmed', id = null) {
+            this.id = id || Date.now() + Math.random() * 10000;
+            this.time = time;
+            this.property = property;
+            this.agent = agent;
+            this.status = status;
+        }
+    }
+
+    class ImportantDate {
+        constructor(dateStr, description = '') {
+            this.dateStr = dateStr;
+            this.description = description;
+            this.id = Date.now() + Math.random() * 10000;
+        }
+    }
+
+    // ----------------------------- State Management -----------------------------
+    let events = [];
+    let importantDates = [];
+
+    function initDefaultData() {
+        events = [
+            new CalendarEvent('7:00', '123 Main Street', 'John Doe', 'Confirmed'),
+            new CalendarEvent('10:40', '456 Oak Avenue', 'Sarah Miller', 'Confirmed'),
+            new CalendarEvent('9:00', '789 Elm Street', 'Michael Chen', 'Confirmed'),
+            new CalendarEvent('11:20', '12 Sunset Ridge', 'Emily Watson', 'Confirmed'),
+            new CalendarEvent('15:00', '350 Pacific Heights', 'James Carter', 'Confirmed')
+        ];
+        importantDates = [
+            new ImportantDate('June 22, 2023', 'Property viewing marathon'),
+            new ImportantDate('June 19, 2023', 'Contract signing')
+        ];
+    }
+
+    function loadData() {
+        const savedEvents = localStorage.getItem('luxuryCalendar_events');
+        const savedDates = localStorage.getItem('luxuryCalendar_dates');
+        
+        if (savedEvents) {
+            try {
+                const parsed = JSON.parse(savedEvents);
+                events = parsed.map(e => Object.assign(new CalendarEvent(), e));
+            } catch(e) { console.warn(e); initDefaultData(); }
+        } else {
+            initDefaultData();
+        }
+        
+        if (savedDates) {
+            try {
+                const parsed = JSON.parse(savedDates);
+                importantDates = parsed.map(d => Object.assign(new ImportantDate(), d));
+            } catch(e) { console.warn(e); }
+        } else if (!savedEvents) {
+            importantDates = [
+                new ImportantDate('June 22, 2023', 'Property viewing marathon'),
+                new ImportantDate('June 19, 2023', 'Contract signing')
+            ];
+        }
+    }
+
+    function saveData() {
+        localStorage.setItem('luxuryCalendar_events', JSON.stringify(events));
+        localStorage.setItem('luxuryCalendar_dates', JSON.stringify(importantDates));
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function showToast(message, type = 'info') {
+        let toast = document.querySelector('.custom-toast');
+        if (toast) toast.remove();
+        const toastDiv = document.createElement('div');
+        toastDiv.className = 'custom-toast';
+        toastDiv.style.cssText = `position:fixed; bottom:30px; right:30px; background:#1e3a35; color:white; padding:12px 24px; border-radius:60px; z-index:10001; font-weight:500; box-shadow:0 8px 20px rgba(0,0,0,0.2); border-left:4px solid ${type === 'success' ? '#5b9bff' : type === 'error' ? '#ff6b6b' : '#bbf0e6'};`;
+        toastDiv.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-triangle' : 'fa-info-circle'}"></i> ${message}`;
+        document.body.appendChild(toastDiv);
+        setTimeout(() => { if(toastDiv) toastDiv.remove(); }, 2500);
+    }
+
+    function openEventModal(event = null) {
+        const isEdit = !!event;
+        const time = isEdit ? event.time : '10:00';
+        const property = isEdit ? event.property : '';
+        const agent = isEdit ? event.agent : '';
+        const status = isEdit ? event.status : 'Confirmed';
+        
+        const modalHtml = `
+            <div id="eventModal" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; z-index:10000;">
+                <div style="background:#1e3a35; border-radius:36px; width:90%; max-width:400px; padding:28px 24px; color:white; border:1px solid #5b9bff; box-shadow:0 25px 40px rgba(0,0,0,0.3);">
+                    <h3 style="margin-bottom:20px; font-weight:600;"><i class="fas fa-calendar-plus"></i> ${isEdit ? 'Edit Event' : 'New Event'}</h3>
+                    <div style="margin-bottom:16px;">
+                        <label style="display:block; margin-bottom:6px; font-size:13px;">Time (e.g., 9:30)</label>
+                        <input type="text" id="eventTime" value="${escapeHtml(time)}" style="width:100%; padding:12px; border-radius:60px; border:none; background:#2c5a53; color:white; outline:none;">
+                    </div>
+                    <div style="margin-bottom:16px;">
+                        <label style="display:block; margin-bottom:6px; font-size:13px;">Property Address</label>
+                        <input type="text" id="eventProperty" value="${escapeHtml(property)}" style="width:100%; padding:12px; border-radius:60px; border:none; background:#2c5a53; color:white;">
+                    </div>
+                    <div style="margin-bottom:16px;">
+                        <label style="display:block; margin-bottom:6px; font-size:13px;">Agent Name</label>
+                        <input type="text" id="eventAgent" value="${escapeHtml(agent)}" style="width:100%; padding:12px; border-radius:60px; border:none; background:#2c5a53; color:white;">
+                    </div>
+                    <div style="margin-bottom:24px;">
+                        <label style="display:block; margin-bottom:6px; font-size:13px;">Status</label>
+                        <select id="eventStatus" style="width:100%; padding:12px; border-radius:60px; background:#2c5a53; color:white; border:none;">
+                            <option value="Confirmed" ${status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                            <option value="Pending" ${status === 'Pending' ? 'selected' : ''}>Pending</option>
+                            <option value="Cancelled" ${status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; gap:12px; justify-content:flex-end;">
+                        <button id="modalCancel" style="background:transparent; border:1px solid rgba(255,255,255,0.4); border-radius:40px; padding:8px 20px; color:white; cursor:pointer;">Cancel</button>
+                        <button id="modalSave" style="background:#5b9bff; border:none; border-radius:40px; padding:8px 24px; color:white; font-weight:600; cursor:pointer;">Save</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        
+        const modal = document.getElementById('eventModal');
+        const cancelBtn = document.getElementById('modalCancel');
+        const saveBtn = document.getElementById('modalSave');
+        
+        const closeModal = () => modal.remove();
+        
+        cancelBtn.addEventListener('click', closeModal);
+        saveBtn.addEventListener('click', () => {
+            const newTime = document.getElementById('eventTime').value.trim();
+            const newProperty = document.getElementById('eventProperty').value.trim();
+            const newAgent = document.getElementById('eventAgent').value.trim();
+            const newStatus = document.getElementById('eventStatus').value;
+            if (!newTime || !newProperty || !newAgent) {
+                showToast('Please fill all fields', 'error');
+                return;
+            }
+            if (isEdit) {
+                event.time = newTime;
+                event.property = newProperty;
+                event.agent = newAgent;
+                event.status = newStatus;
+            } else {
+                const newEvent = new CalendarEvent(newTime, newProperty, newAgent, newStatus);
+                events.push(newEvent);
+            }
+            saveData();
+            renderEvents();
+            closeModal();
+            showToast(isEdit ? 'Event updated' : 'Event scheduled', 'success');
+        });
+    }
+    
+    function openDateModal(date = null) {
+        const isEdit = !!date;
+        const dateVal = isEdit ? date.dateStr : '';
+        const descVal = isEdit ? date.description || '' : '';
+        
+        const modalHtml = `
+            <div id="dateModal" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; z-index:10000;">
+                <div style="background:#1e3a35; border-radius:36px; width:90%; max-width:400px; padding:28px 24px; color:white; border:1px solid #5b9bff;">
+                    <h3 style="margin-bottom:20px;"><i class="fas fa-star-of-life"></i> ${isEdit ? 'Edit Date' : 'Add Important Date'}</h3>
+                    <div style="margin-bottom:16px;">
+                        <label style="display:block; margin-bottom:6px;">Date (e.g., July 4, 2023)</label>
+                        <input type="text" id="dateString" value="${escapeHtml(dateVal)}" placeholder="July 15, 2023" style="width:100%; padding:12px; border-radius:60px; background:#2c5a53; color:white; border:none;">
+                    </div>
+                    <div style="margin-bottom:24px;">
+                        <label style="display:block; margin-bottom:6px;">Description (optional)</label>
+                        <input type="text" id="dateDesc" value="${escapeHtml(descVal)}" placeholder="e.g., Closing day" style="width:100%; padding:12px; border-radius:60px; background:#2c5a53; color:white; border:none;">
+                    </div>
+                    <div style="display:flex; gap:12px; justify-content:flex-end;">
+                        <button id="modalCancelDate" style="background:transparent; border:1px solid rgba(255,255,255,0.4); border-radius:40px; padding:8px 20px; cursor:pointer;">Cancel</button>
+                        <button id="modalSaveDate" style="background:#5b9bff; border:none; border-radius:40px; padding:8px 24px; font-weight:600; cursor:pointer;">Save</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        const modal = document.getElementById('dateModal');
+        const cancel = document.getElementById('modalCancelDate');
+        const save = document.getElementById('modalSaveDate');
+        const inputDate = document.getElementById('dateString');
+        const inputDesc = document.getElementById('dateDesc');
+        
+        const close = () => modal.remove();
+        cancel.addEventListener('click', close);
+        save.addEventListener('click', () => {
+            const newDateStr = inputDate.value.trim();
+            if (!newDateStr) {
+                showToast('Please enter a date', 'error');
+                return;
+            }
+            if (isEdit) {
+                date.dateStr = newDateStr;
+                date.description = inputDesc.value.trim();
+            } else {
+                const newDate = new ImportantDate(newDateStr, inputDesc.value.trim());
+                importantDates.push(newDate);
+            }
+            saveData();
+            renderImportantDates();
+            close();
+            showToast(isEdit ? 'Date updated' : 'Date added', 'success');
+        });
+    }
+
+    function renderImportantDates() {
+        const datesContainer = document.querySelector('.calendar-dates');
+        if (!datesContainer) return;
+        
+        if (importantDates.length === 0) {
+            datesContainer.innerHTML = `<div class="empty-message" style="color:#bbf0e6; text-align:center; padding:12px;">No important dates. <button class="add-date-btn-small" style="background:none; border:1px solid #5b9bff; border-radius:20px; color:white; padding:4px 12px; margin-top:8px; cursor:pointer;">+ Add Date</button></div>`;
+            const addBtn = datesContainer.querySelector('.add-date-btn-small');
+            if (addBtn) addBtn.addEventListener('click', () => openDateModal());
+            return;
+        }
+        
+        let html = '';
+        importantDates.forEach(date => {
+            html += `
+                <div class="date-item interactive-date" data-id="${date.id}" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-circle" style="font-size: 8px;"></i>
+                        <span>📅 ${escapeHtml(date.dateStr)}</span>
+                        ${date.description ? `<span style="font-size:11px; opacity:0.7;">(${escapeHtml(date.description)})</span>` : ''}
+                    </div>
+                    <div>
+                        <i class="fas fa-edit edit-date-icon" data-id="${date.id}" style="cursor:pointer; margin-right:8px; opacity:0.7; font-size:12px;"></i>
+                        <i class="fas fa-trash-alt delete-date-icon" data-id="${date.id}" style="cursor:pointer; opacity:0.7; font-size:12px;"></i>
+                    </div>
+                </div>
+            `;
+        });
+        html += `<div style="margin-top:12px; text-align:center;"><button class="add-date-btn" style="background:rgba(255,255,255,0.1); border:none; border-radius:30px; color:white; padding:6px 12px; font-size:12px; cursor:pointer; width:100%;"><i class="fas fa-plus"></i> Add Date</button></div>`;
+        datesContainer.innerHTML = html;
+        
+        document.querySelectorAll('.edit-date-icon').forEach(icon => {
+            icon.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseFloat(icon.dataset.id);
+                const dateObj = importantDates.find(d => d.id === id);
+                if (dateObj) openDateModal(dateObj);
+            });
+        });
+        document.querySelectorAll('.delete-date-icon').forEach(icon => {
+            icon.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseFloat(icon.dataset.id);
+                importantDates = importantDates.filter(d => d.id !== id);
+                saveData();
+                renderImportantDates();
+                showToast('Date removed', 'info');
+            });
+        });
+        const addBtn = datesContainer.querySelector('.add-date-btn');
+        if (addBtn) addBtn.addEventListener('click', () => openDateModal());
+    }
+    
+    function renderEvents() {
+        const timelineContainer = document.querySelector('.timeline-events');
+        if (!timelineContainer) return;
+        
+        if (events.length === 0) {
+            timelineContainer.innerHTML = `<div class="empty-message" style="color:#bbf0e6; text-align:center; padding:24px;">No upcoming events. <button class="add-event-btn-empty" style="background:#2c7a6e; border:none; border-radius:30px; color:white; padding:8px 16px; margin-top:12px; cursor:pointer;">+ Create Event</button></div>`;
+            const addEmpty = timelineContainer.querySelector('.add-event-btn-empty');
+            if (addEmpty) addEmpty.addEventListener('click', () => openEventModal());
+            return;
+        }
+        
+        const sortedEvents = [...events].sort((a,b) => {
+            const toMinutes = (timeStr) => {
+                let [hour, minute] = timeStr.split(':');
+                let minutes = parseInt(hour) * 60;
+                if (minute) minutes += parseInt(minute);
+                return minutes;
+            };
+            return toMinutes(a.time) - toMinutes(b.time);
+        });
+        
+        let html = '';
+        sortedEvents.forEach(event => {
+            let statusClass = 'status-confirmed';
+            let statusText = 'Confirmed';
+            if (event.status === 'Pending') { statusClass = 'status-pending'; statusText = 'Pending'; }
+            if (event.status === 'Cancelled') { statusClass = 'status-cancelled'; statusText = 'Cancelled'; }
+            
+            html += `
+                <div class="event-row interactive-event" data-id="${event.id}" style="position: relative;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                        <div class="event-time"><i class="far fa-clock"></i> ${escapeHtml(event.time)}</div>
+                        <div style="display:flex; gap:10px;">
+                            <i class="fas fa-edit edit-event-icon" data-id="${event.id}" style="cursor:pointer; opacity:0.6; font-size:13px;"></i>
+                            <i class="fas fa-trash-alt delete-event-icon" data-id="${event.id}" style="cursor:pointer; opacity:0.6; font-size:13px;"></i>
+                        </div>
+                    </div>
+                    <div class="event-details">
+                        <div class="event-property"><i class="fas fa-building"></i> Property: ${escapeHtml(event.property)}</div>
+                        <div class="event-agent"><i class="fas fa-user-tie"></i> Agent: ${escapeHtml(event.agent)}</div>
+                        <div class="event-status"><i class="fas ${event.status === 'Confirmed' ? 'fa-check-circle' : (event.status === 'Pending' ? 'fa-hourglass-half' : 'fa-times-circle')}"></i> Status: <span class="${statusClass}">${statusText}</span></div>
+                    </div>
+                </div>
+            `;
+        });
+        html += `<div style="margin-top:16px; text-align:center;"><button class="add-event-btn" style="background:rgba(255,255,255,0.1); border:none; border-radius:30px; color:white; padding:8px 14px; font-size:13px; cursor:pointer; width:100%;"><i class="fas fa-plus-circle"></i> Schedule Event</button></div>`;
+        timelineContainer.innerHTML = html;
+        
+        document.querySelectorAll('.edit-event-icon').forEach(icon => {
+            icon.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseFloat(icon.dataset.id);
+                const eventObj = events.find(ev => ev.id === id);
+                if (eventObj) openEventModal(eventObj);
+            });
+        });
+        document.querySelectorAll('.delete-event-icon').forEach(icon => {
+            icon.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseFloat(icon.dataset.id);
+                events = events.filter(ev => ev.id !== id);
+                saveData();
+                renderEvents();
+                showToast('Event deleted', 'warning');
+            });
+        });
+        const addEventBtn = timelineContainer.querySelector('.add-event-btn');
+        if (addEventBtn) addEventBtn.addEventListener('click', () => openEventModal());
+    }
+    
+    function applyHoverEffects() {
+        const style = document.createElement('style');
+        style.textContent = `
+            .interactive-date:hover, .interactive-event:hover { background: rgba(91,155,255,0.15); border-radius: 20px; transition: 0.1s; cursor: pointer; }
+            .edit-date-icon:hover, .delete-date-icon:hover, .edit-event-icon:hover, .delete-event-icon:hover { opacity: 1 !important; transform: scale(1.05); }
+            .add-date-btn:hover, .add-event-btn:hover { background: rgba(91,155,255,0.3) !important; }
+            .status-pending { color: #ffd966; }
+            .status-cancelled { color: #ff8a7a; text-decoration: line-through; }
+        `;
+        document.head.appendChild(style);
+    }
+    
+    function initWidget() {
+        loadData();
+        renderImportantDates();
+        renderEvents();
+        applyHoverEffects();
+        
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'luxuryCalendar_events' || e.key === 'luxuryCalendar_dates') {
+                loadData();
+                renderImportantDates();
+                renderEvents();
+                showToast('Calendar synced', 'info');
+            }
+        });
+    }
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initWidget);
+    } else {
+        initWidget();
+    }
+})();
+</script>
+</body>
+</html>
